@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adivinha o Número</title>
+
+<style>
+body {
+    background: #111827;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 50px;
+}
+
+input {
+    padding: 10px;
+    font-size: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#resultado {
+    font-size: 28px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎯 Adivinha o Número 🎯</h1>
+
+<p>Tenta adivinhar um número entre 1 e 100</p>
+
+<input type="number" id="palpite">
+<br>
+
+<button onclick="jogar()">Tentar</button>
+<button onclick="novoJogo()">Novo Jogo</button>
+
+<p id="resultado"></p>
+
+<script>
+let numero = Math.floor(Math.random() * 100) + 1;
+let fim = false;
+
+function jogar() {
+
+    if (fim) {
+        document.getElementById("resultado").innerHTML =
+        "Clica em Novo Jogo!";
+        return;
+    }
+
+    const palpite = Number(document.getElementById("palpite").value);
+    const resultado = document.getElementById("resultado");
+
+    if (palpite < numero) {
+        resultado.innerHTML = "📉 Muito baixo!";
+    }
+    else if (palpite > numero) {
+        resultado.innerHTML = "📈 Muito alto!";
+    }
+    else {
+        resultado.innerHTML =
+        "🎉 Acertaste! O número era " + numero + "!";
+        fim = true;
+    }
+}
+
+function novoJogo() {
+    numero = Math.floor(Math.random() * 100) + 1;
+    fim = false;
+
+    document.getElementById("resultado").innerHTML =
+    "✅ Novo jogo iniciado!";
+
+    document.getElementById("palpite").value = "";
+}
+</script>
+
+</body>
+</html>
